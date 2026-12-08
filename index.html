@@ -108,7 +108,7 @@
 
   <article class="feature">
     <div class="stage">
-      <video id="teaser" poster="teaser_poster.jpg" muted loop playsinline autoplay preload="metadata"
+      <video id="teaser" poster="teaser_poster.jpg" muted loop playsinline preload="metadata" data-auto
              aria-label="Тизер «Зарянки»">
         <source src="teaser.mp4?v=2" type="video/mp4">
       </video>
@@ -129,7 +129,7 @@
 
   <article class="feature">
     <div class="stage">
-      <video poster="sveta_poster.jpg" muted loop playsinline autoplay preload="metadata"
+      <video poster="sveta_poster.jpg" muted loop playsinline preload="metadata" data-auto
              aria-label="Тизер «Светы»">
         <source src="sveta_teaser.mp4?v=2" type="video/mp4">
       </video>
@@ -207,6 +207,25 @@
         b.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
       });
     });
+
+    // играем только тот ролик, что на экране: браузеры разрешают один автоплей за раз,
+    // и так не тянется лишний трафик
+    var vids = document.querySelectorAll('video[data-auto]');
+    if (!('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(vids, function (v) { v.play().catch(function () {}); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting && e.intersectionRatio > 0.35) {
+          v.play().catch(function () {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: [0, 0.35, 0.75] });
+    Array.prototype.forEach.call(vids, function (v) { io.observe(v); });
   })();
 </script>
 </body>
