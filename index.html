@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Иван Карпухин — мой гитхаб</title>
-<meta name="description" content="Проекты Ивана Карпухина: «Зарянка» — визуальная новелла, 2mon, ЧАВО по ЖК Малина. Контакты.">
+<meta name="description" content="Проекты Ивана Карпухина: визуальные новеллы «Зарянка» и «Света», сервис 2mon, панель домашней станции, ЧАВО по ЖК Малина. Контакты.">
 <link rel="icon" href="https://piroman99.github.io/zarynka/vn2/img/logo.png">
 <style>
   :root{
@@ -49,6 +49,11 @@
     cursor:pointer; transition:background .15s,border-color .15s;
   }
   .feature .sound:hover{background:rgba(8,10,14,.82); border-color:rgba(255,255,255,.5)}
+  .feature .age{
+    position:absolute; left:14px; top:14px; padding:4px 10px; border-radius:7px;
+    background:rgba(8,10,14,.72); border:1px solid rgba(255,255,255,.34); color:#fff;
+    font-size:13px; font-weight:700; letter-spacing:.06em; line-height:1.4;
+  }
   .feature .body{padding:22px 24px 24px}
   .feature h3{color:#fff}
   .feature h3 span{
@@ -122,11 +127,41 @@
     </div>
   </article>
 
+  <article class="feature">
+    <div class="stage">
+      <video poster="sveta_poster.jpg" muted loop playsinline autoplay preload="metadata"
+             aria-label="Тизер «Светы»">
+        <source src="sveta_teaser.mp4" type="video/mp4">
+      </video>
+      <span class="age">18+</span>
+      <span class="tag">Тизер · 30 секунд</span>
+      <button class="sound" type="button" aria-pressed="false">🔊 Со звуком</button>
+    </div>
+    <div class="body">
+      <h3>Света <span>две визуальные новеллы</span></h3>
+      <p>Москва, октябрь 1996 года. Первокурсница истфака, один обычный день, один выходной и
+        один вечер, который всё меняет. Свой движок без зависимостей: 91 страница в первой
+        истории, 189 во второй, у второй — два финала. Озвучка, музыка, 18+.</p>
+      <p class="btns">
+        <a class="btn primary" href="https://piroman99.github.io/sveta-stories/vn/">Света · Истории →</a>
+        <a class="btn" href="https://piroman99.github.io/sveta-stories/vn2/">Вторая история</a>
+        <a class="btn" href="https://piroman99.github.io/sveta-vn/vn/">Обычный день Светы</a>
+        <a class="btn" href="https://github.com/piroman99/sveta-stories">GitHub</a>
+      </p>
+    </div>
+  </article>
+
   <ul class="list">
-    <li><b><a href="https://piroman99.github.io/jkmalina/">ЧАВО по ЖК Малина</a></b>
-      <span class="small">Живое — сайт для соседей, который до сих пор нужен.</span></li>
     <li><b><a href="https://2mon.ru">2mon</a></b>
       <span class="small">Живой сервис: уведомления из Zabbix в MAX. Go + MongoDB, код на GitFlic.</span></li>
+    <li><b><a href="https://piroman99.github.io/jkmalina/">ЧАВО по ЖК Малина</a></b>
+      <span class="small">Живое — сайт для соседей, который до сих пор нужен.</span></li>
+    <li><b><a href="https://github.com/piroman99/stand-panel">stand-panel</a></b>
+      <span class="small">Панель домашней GPU-станции: железо, сервисы, чат с локальной моделью. MIT.</span></li>
+    <li><b><a href="https://github.com/piroman99/pgp-paste">pgp-paste</a></b>
+      <span class="small">PGP — ключи и шифрование одной кнопкой, GTK3. MIT.</span></li>
+    <li><b><a href="https://github.com/piroman99/ttf2lff">ttf2lff</a></b>
+      <span class="small">Конвертер TTF → LFF для LibreCAD, собран под ALT Linux.</span></li>
     <li><b><a href="https://github.com/piroman99/nanobot-linux-toolkit">nanobot-linux-toolkit</a></b>
       <span class="small">Кнопка «включить/выключить» для nanobot-шлюза, песочница exec, systemd.</span></li>
     <li><b><a href="https://github.com/piroman99/plusvibe">plusvibe</a></b>
@@ -159,15 +194,18 @@
 </main>
 <script>
   (function () {
-    var v = document.getElementById('teaser'), b = document.getElementById('soundBtn');
-    if (!v || !b) return;
-    // автоплей в фоне — тихо; звук включается только по клику
-    v.muted = true;
-    b.addEventListener('click', function () {
-      v.muted = !v.muted;
-      if (!v.muted) { v.volume = 0.9; if (v.paused) v.play().catch(function () {}); }
-      b.textContent = v.muted ? '🔊 Со звуком' : '🔇 Без звука';
-      b.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+    // автоплей в фоне — тихо; звук включается только по клику, у каждой карточки свой
+    var cards = document.querySelectorAll('.feature');
+    Array.prototype.forEach.call(cards, function (card) {
+      var v = card.querySelector('video'), b = card.querySelector('.sound');
+      if (!v || !b) return;
+      v.muted = true;
+      b.addEventListener('click', function () {
+        v.muted = !v.muted;
+        if (!v.muted) { v.volume = 0.9; if (v.paused) v.play().catch(function () {}); }
+        b.textContent = v.muted ? '🔊 Со звуком' : '🔇 Без звука';
+        b.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+      });
     });
   })();
 </script>
